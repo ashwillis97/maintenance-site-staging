@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Remove the next line when the site is ready to appear on Google -->
+<meta name="robots" content="noindex">
+<title>DBW Contracting Ltd | Commercial flooring specialists and multi-trade contractors</title>
+<meta name="description" content="DBW Contracting Ltd: commercial flooring specialists and multi-trade contractors with over 20 years' experience. UK-wide, with 24/7 emergency call-outs, planned maintenance and full installations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 116'%3E%3Cpath fill='%23b7873d' d='M47.7 0 0 47.7v17L47.7 17zM52.3 0 100 47.7v17L52.3 17z'/%3E%3Cpath fill='%2317212d' d='M47.7 25.5 0 73.2v17l47.7-47.7zM52.3 25.5 100 73.2v17L52.3 42.5zM47.7 51 0 98.7v17L47.7 68zM52.3 51 100 98.7v17L52.3 68z'/%3E%3C/svg%3E">
+<style>
+:root{
+ --ink:#17212d;--paper:#fff;--mist:#f1f2f3;--grey:#555e69;--gold:#b7873d;--line:#d9dce0;
+ --head:Archivo,"Arial Black",Impact,system-ui,sans-serif;
+ --chev-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 24 24 0 48 24' fill='none' stroke='%2317212d' stroke-width='7'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* top bar (appears once a phone number is set) */
+.topbar{background:var(--ink);color:#fff;font-size:.9rem;font-weight:600}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
+.topbar a{color:var(--gold);text-decoration:none;font-weight:800}
+
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:4px solid var(--ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:76px}
+.logo{display:block;color:var(--ink);line-height:0}
+.logo svg{height:50px;width:181px}
+nav{display:flex;gap:30px;align-items:center}
+nav a{text-decoration:none;font-weight:700;text-transform:uppercase;font-size:.88rem;letter-spacing:.04em}
+nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--gold);text-underline-offset:8px}
+#menu{display:none;background:none;border:3px solid var(--ink);color:var(--ink);padding:6px 12px;font:inherit;font-weight:800;text-transform:uppercase;font-size:.85rem}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);padding:15px 28px;font:inherit;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.92rem;text-decoration:none;border:3px solid var(--gold);cursor:pointer}
+.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav .btn{padding:11px 20px}
+nav .btn:hover{background:var(--ink)}
+.btn.ghost{background:none;color:#fff;border-color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--ink)}
+
+h1,h2,h3{font-family:var(--head);font-weight:800;text-transform:uppercase;line-height:1.05}
+h1{font-size:clamp(2.4rem,6.4vw,5.2rem);letter-spacing:-.01em;font-stretch:112%}
+h2{font-size:clamp(1.7rem,3.8vw,2.8rem);font-stretch:112%;margin-bottom:16px;letter-spacing:-.005em}
+h3{font-size:1.1rem;font-stretch:104%;margin-bottom:8px;line-height:1.2}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--ink) repeating-linear-gradient(115deg,transparent 0 90px,rgba(255,255,255,.03) 90px 92px);color:#fff;padding:120px 0 110px}
+.hero::after{content:"";position:absolute;right:-90px;top:50%;width:520px;height:604px;transform:translateY(-50%);pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 116'%3E%3Cpath fill='%23b7873d' fill-opacity='.9' d='M47.7 0 0 47.7v17L47.7 17zM52.3 0 100 47.7v17L52.3 17z'/%3E%3Cpath fill='%23ffffff' fill-opacity='.07' d='M47.7 25.5 0 73.2v17l47.7-47.7zM52.3 25.5 100 73.2v17L52.3 42.5zM47.7 51 0 98.7v17L47.7 68zM52.3 51 100 98.7v17L52.3 68z'/%3E%3C/svg%3E") no-repeat center/contain}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{max-width:12ch}
+.hero p{max-width:50ch;font-size:1.2rem;margin:26px 0 34px;color:#d6dee6}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+
+/* chevron tape */
+.tape{height:24px;background:var(--gold) var(--chev-gold) repeat-x 0 0}
+
+section{padding:84px 0}
+.clients{margin-top:56px}
+.logos{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.logos img{height:84px;width:auto;max-width:220px;object-fit:contain;display:block}
+@media(max-width:820px){.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:center}.logos img{width:100%;max-width:none;height:48px}}
+.lead.wide{max-width:none}
+.reviews-ph{height:220px}
+.lead{color:var(--grey);max-width:62ch;margin-bottom:44px;font-size:1.05rem}
+.intro{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start}
+.intro p{font-size:1.1rem}
+.intro p+p{margin-top:16px}
+.intro p.big{font-size:clamp(1.3rem,2.4vw,1.75rem);font-weight:700;line-height:1.35}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 30px}
+.item{border-top:6px solid var(--ink);padding-top:18px}
+.item p{color:var(--grey)}
+.mist{background:var(--mist)}
+.dark{background:var(--ink);color:#fff}
+.dark .lead,.dark .item p{color:#c3ced9}
+.dark .item{border-color:var(--gold)}
+.sectors{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;border-top:4px solid var(--ink)}
+.sectors li{padding:18px 0 18px 38px;border-bottom:1px solid var(--line);font-weight:700;font-size:1.05rem;position:relative}
+.sectors li::before{content:"";position:absolute;left:0;top:50%;width:22px;height:25px;transform:translateY(-50%);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 116'%3E%3Cpath fill='%23b7873d' d='M47.7 0 0 47.7v17L47.7 17zM52.3 0 100 47.7v17L52.3 17z'/%3E%3Cpath fill='%2317212d' d='M47.7 25.5 0 73.2v17l47.7-47.7zM52.3 25.5 100 73.2v17L52.3 42.5zM47.7 51 0 98.7v17L47.7 68zM52.3 51 100 98.7v17L52.3 68z'/%3E%3C/svg%3E") no-repeat center/contain}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+form{display:grid;gap:14px}
+label{font-weight:700;display:grid;gap:4px}
+input,textarea{font:inherit;padding:12px;border:2px solid #8a929b;border-radius:0;width:100%;background:#fff}
+input:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0;border-color:var(--ink)}
+.contact strong{text-transform:uppercase;font-size:.85rem;letter-spacing:.05em}
+footer{background:var(--ink);color:#c3ced9;font-size:.92rem}
+footer .tape{height:18px}
+footer .credit{display:inline-block;margin-top:14px;font-size:.85rem;opacity:.85}
+footer .credit a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+footer .credit a:hover{color:var(--gold)}
+footer .wrap{padding-top:44px;padding-bottom:40px}
+.flogo{display:block;color:#fff;line-height:0;margin-bottom:18px}
+.flogo svg{height:62px;width:225px}
+.tag{color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;margin-bottom:22px}
+
+@media(max-width:820px){
+ #menu{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;align-items:flex-start;gap:18px;padding:20px;border-bottom:4px solid var(--ink)}
+ nav.open{display:flex}
+ .grid,.contact,.intro,.sectors{grid-template-columns:1fr}
+ .intro{gap:20px}
+ .hero{padding:72px 0 80px}
+ .hero::after{width:300px;height:348px;right:-120px;top:auto;bottom:-70px;transform:none;opacity:.22}
+ .tag{letter-spacing:.05em;font-size:.72rem}
+ section{padding:56px 0}
+ .topbar span{display:none}
+}
+
+/* ===== PLACEHOLDERS: replace with real photos, logos and quotes ===== */
+.ph{background:repeating-linear-gradient(135deg,#e4e7ea 0 14px,#edeff1 14px 28px);color:var(--grey);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;padding:12px}
+.slides{position:relative;background:var(--ink)}
+.slides .ph{height:clamp(220px,38vw,460px);font-size:1rem}
+.slides .arr{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:56px;background:var(--ink);color:#fff;border:0;font-size:1.6rem;font-weight:800;cursor:default}
+.slides .prev{left:0}.slides .next{right:0}
+.slides .dots{position:absolute;left:0;right:0;bottom:14px;display:flex;gap:8px;justify-content:center}
+.slides .dots i{width:12px;height:12px;background:#fff;opacity:.6}.slides .dots i:first-child{background:var(--gold);opacity:1}
+.brands{padding:36px 0 40px;border-bottom:1px solid var(--line)}
+.brands .row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.brands .ph{height:64px;font-size:.7rem}
+.brands p{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--grey);margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.card{background:#fff}
+.card .ph{height:190px}
+.card .body{padding:20px 22px 24px}
+.card p{color:var(--grey)}
+.card a{display:inline-block;margin-top:14px;font-weight:800;text-transform:uppercase;font-size:.85rem;letter-spacing:.05em;text-decoration:none}
+.card a:hover{text-decoration:underline;text-underline-offset:4px}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.steps li{counter-increment:s;border-top:6px solid var(--gold);padding-top:16px}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-family:var(--head);font-weight:800;font-size:2.4rem;line-height:1;color:var(--gold);margin-bottom:10px}
+.steps b{display:block;text-transform:uppercase;margin-bottom:6px}
+.steps span{color:#c3ced9;font-size:.95rem}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.quote{border-left:6px solid var(--gold);padding:6px 0 6px 22px}
+.quote p{font-size:1.05rem;font-weight:600;margin-bottom:12px}
+.quote small{color:var(--grey);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.areas{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px 24px;margin:20px 0}
+.areas li{padding:8px 0;border-bottom:1px solid var(--line);font-weight:700}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{font-weight:800;cursor:pointer;font-size:1.05rem}
+details p{margin-top:10px;color:var(--grey);max-width:70ch}
+@media(max-width:820px){.brands .row{grid-template-columns:repeat(3,1fr)}.cards,.quotes{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.areas{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="dbw" viewBox="-3 -5 450 124">
+<path fill="var(--gold)" d="M47.7 0 0 47.7v17L47.7 17zM52.3 0 100 47.7v17L52.3 17z"/>
+<path fill="currentColor" d="M47.7 25.5 0 73.2v17l47.7-47.7zM52.3 25.5 100 73.2v17L52.3 42.5zM47.7 51 0 98.7v17L47.7 68zM52.3 51 100 98.7v17L52.3 68z"/>
+<text x="160" y="75" fill="currentColor" font-family="Archivo,'Arial Black',system-ui,sans-serif" font-weight="800" font-size="107" style="font-stretch:125%" textLength="284" lengthAdjust="spacingAndGlyphs">DBW</text>
+<text x="160" y="116" fill="currentColor" font-family="Archivo,Arial,system-ui,sans-serif" font-weight="600" font-size="20" style="font-stretch:125%" textLength="284" lengthAdjust="spacing">CONTRACTING</text>
+</symbol></defs></svg>
+
+<div class="topbar" id="topbar" hidden><div class="wrap"><span>24/7 emergency call-outs and reactive maintenance, UK-wide</span><a id="topphone" href="#"></a></div></div>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#" aria-label="DBW Contracting Ltd, home"><svg viewBox="0 0 450 124" role="img" aria-hidden="true"><use href="#dbw"/></svg></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+   <a href="#services">Services</a>
+   <a href="#sectors">Who we work with</a>
+   <a href="#why">Why DBW</a>
+   <a class="btn" href="#contact">Contact us</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<div class="hero">
+ <div class="wrap">
+  <h1>Commercial flooring. Done right.</h1>
+  <p>Over 20 years' experience delivering everything from emergency call-outs and reactive repairs to large-scale commercial flooring installations and refurbishments.</p>
+  <div class="actions">
+   <a class="btn" href="#contact">Request a quote</a>
+   <a class="btn ghost" href="#services">See what we do</a>
+  </div>
+ </div>
+</div>
+<div class="tape" aria-hidden="true"></div>
+<!-- PLACEHOLDER: hero photo slideshow. Replace with real project photos. -->
+<div class="slides" aria-label="Project photos (placeholder)">
+ <div class="ph">Placeholder: project photo slideshow</div>
+ <button class="arr prev" aria-hidden="true" tabindex="-1">&#8249;</button><button class="arr next" aria-hidden="true" tabindex="-1">&#8250;</button>
+ <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="brands"><div class="wrap"><p>Our customers</p>
+ <div class="logos">
+  <img src="img/tesco.webp" alt="Tesco">
+  <img src="img/sainsburys.webp" alt="Sainsbury's">
+  <img src="img/costa.jpg" alt="Costa Coffee">
+  <img src="img/bm.png" alt="B&amp;M">
+ </div></div></div></div>
+
+<section id="about">
+ <div class="wrap intro">
+  <h2>A reliable contracting partner</h2>
+  <div>
+   <p class="big">DBW Contracting Ltd is a multi-skilled contracting company specialising in all aspects of commercial flooring.</p>
+   <p>We provide a reliable, professional service to businesses and organisations across a wide range of commercial sectors, from small reactive maintenance jobs to large-scale installation and refurbishment projects.</p>
+   <p>No job is too small or too large. We pride ourselves on practical solutions, high standards of workmanship and a service our customers can rely on.</p>
+  </div>
+ </div>
+</section>
+
+<section id="services" class="mist">
+ <div class="wrap">
+  <h2>What we do</h2>
+  <p class="lead wide">Whether a floor is unsafe, damaged or simply worn out, we have the skills and flexibility to get the job done.</p>
+  <!-- PLACEHOLDER: service photos. Replace each grey box with a real image. -->
+  <div class="cards">
+   <div class="card"><div class="ph">Placeholder: photo</div><div class="body"><h3>Making areas safe</h3><p>Fast action to make unsafe or damaged flooring safe so your premises can keep running.</p><a href="#contact">Find out more</a></div></div>
+   <div class="card"><div class="ph">Placeholder: photo</div><div class="body"><h3>Essential repairs</h3><p>Practical repairs that put damaged flooring back into good order.</p><a href="#contact">Find out more</a></div></div>
+   <div class="card"><div class="ph">Placeholder: photo</div><div class="body"><h3>Flooring replacement</h3><p>Replacing existing commercial flooring with a solution that suits how the space is used.</p><a href="#contact">Find out more</a></div></div>
+   <div class="card"><div class="ph">Placeholder: photo</div><div class="body"><h3>Complete flooring projects</h3><p>Managing a commercial flooring project from start to finish, large or small.</p><a href="#contact">Find out more</a></div></div>
+   <div class="card"><div class="ph">Placeholder: photo</div><div class="body"><h3>Reactive and emergency</h3><p>24/7 call-outs and reactive maintenance when something can't wait.</p><a href="#contact">Find out more</a></div></div>
+   <div class="card"><div class="ph">Placeholder: photo</div><div class="body"><h3>Planned and ongoing works</h3><p>Ongoing maintenance and larger planned projects, scheduled to suit you.</p><a href="#contact">Find out more</a></div></div>
+  </div>
+  <h3 style="margin:56px 0 18px;font-size:1.3rem">Flooring we install, repair and replace</h3>
+  <ul class="sectors">
+   <li>Vinyl flooring</li>
+   <li>Carpet and carpet tiles</li>
+   <li>Floor and wall tiling</li>
+   <li>Resin flooring</li>
+   <li>Screeds and floor preparation</li>
+   <li>Safety flooring</li>
+  </ul>
+ </div>
+</section>
+
+<section id="sectors">
+ <div class="wrap">
+  <h2>Who we work with</h2>
+  <p class="lead">We work UK-wide, in virtually all types of commercial premises, including:</p>
+  <ul class="sectors">
+   <li>Retail shops and shopping centres</li>
+   <li>Warehouses and distribution facilities</li>
+   <li>Offices and commercial buildings</li>
+   <li>Hospitals and healthcare facilities</li>
+   <li>Care homes and assisted living facilities</li>
+   <li>Schools, colleges and educational establishments</li>
+   <li>Fire stations and emergency service facilities</li>
+   <li>Industrial and manufacturing premises</li>
+  </ul>
+ </div>
+</section>
+
+<section id="why" class="dark">
+ <div class="wrap">
+  <h2>Why choose DBW?</h2>
+  <p class="lead">Experience, flexibility and a commitment to getting it right.</p>
+  <div class="grid">
+   <div class="item"><h3>Over 20 years' experience</h3><p>Extensive practical knowledge across commercial contracting and flooring.</p></div>
+   <div class="item"><h3>Multi-skilled workforce</h3><p>A versatile team capable of a wide range of commercial works.</p></div>
+   <div class="item"><h3>Specialist flooring expertise</h3><p>All aspects of commercial flooring, from repairs to complete installations.</p></div>
+   <div class="item"><h3>Reactive and planned works</h3><p>Flexible solutions for urgent call-outs, ongoing maintenance and larger projects.</p></div>
+   <div class="item"><h3>Trusted by high-end clients</h3><p>Experience working with prestigious customers, backed by excellent reviews and a strong reputation.</p></div>
+   <div class="item"><h3>Quality and reliability</h3><p>Professional workmanship, dependable service and customer satisfaction.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="reviews">
+ <div class="wrap">
+  <h2>What our clients say</h2>
+  <!-- PLACEHOLDER: paste the review widget embed code here (e.g. Google reviews plugin) -->
+  <div class="ph reviews-ph">Placeholder: Google reviews widget will be embedded here</div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap">
+  <h2>Questions we get asked</h2>
+  <p class="lead">Placeholder answers: confirm with DBW.</p>
+  <details><summary>Do you offer emergency call-outs?</summary><p>Yes. We cover 24/7 call-outs and reactive maintenance across the UK.</p></details>
+  <details><summary>Can you work around our opening hours?</summary><p>Placeholder: out-of-hours and phased working to be confirmed.</p></details>
+  <details><summary>Do you provide free quotations?</summary><p>Placeholder: quotation process to be confirmed.</p></details>
+ </div>
+</section>
+
+<section id="contact" class="mist">
+ <div class="wrap contact">
+  <div>
+   <h2>Tell us what needs doing</h2>
+   <p class="lead">From emergency flooring repairs to major commercial projects, send us a few details and we will get back to you. Call-outs are covered 24/7.</p>
+   <p><strong>Phone</strong><br><span id="phone">To be confirmed</span></p><br>
+   <p><strong>Email</strong><br><span id="email">To be confirmed</span></p>
+  </div>
+  <form id="form">
+   <label>Your name<input name="name" required autocomplete="name"></label>
+   <label>Email<input name="email" type="email" required autocomplete="email"></label>
+   <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+   <label>Site town or postcode<input name="location"></label>
+   <label>What do you need?<textarea name="message" rows="5" required></textarea></label>
+   <button class="btn" type="submit">Send enquiry</button>
+   <p id="status" role="status"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="tape" aria-hidden="true"></div>
+ <div class="wrap">
+  <a class="flogo" href="#" aria-label="DBW Contracting Ltd, back to top"><svg viewBox="0 0 450 124" aria-hidden="true"><use href="#dbw"/></svg></a>
+  <div class="tag">Flooring specialists &nbsp;▪&nbsp; Multi trade &nbsp;▪&nbsp; One team</div>
+  © <span id="year"></span> <span class="co">DBW Contracting Ltd</span>. All rights reserved.<br>Registered office: c/o Bee-Line Accounts Services Ltd, Unit 1, Rumbush Farm, Rumbush Lane, Solihull, England, B94 5LW.<br><span class="credit">Website design by <a href="https://aw-communications.co.uk" target="_blank" rel="noopener">AW Communications</a></span>
+ </div>
+</footer>
+
+<script>
+// ===== EDIT THESE THREE LINES =====
+const COMPANY = "DBW Contracting Ltd";
+const PHONE   = "07577 277139";
+const EMAIL   = "Dan.willis@dbw-contracting.com";
+// ==================================
+
+document.querySelectorAll(".co").forEach(e => e.textContent = COMPANY);
+document.getElementById("year").textContent = new Date().getFullYear();
+if (PHONE) {
+  document.getElementById("phone").textContent = PHONE;
+  const tp = document.getElementById("topphone");
+  tp.textContent = "Call " + PHONE; tp.href = "tel:" + PHONE.replace(/[^+\d]/g, "");
+  document.getElementById("topbar").hidden = false;
+}
+if (EMAIL) document.getElementById("email").textContent = EMAIL;
+
+const nav = document.getElementById("nav"), menu = document.getElementById("menu");
+menu.onclick = () => menu.setAttribute("aria-expanded", nav.classList.toggle("open"));
+nav.onclick = e => { if (e.target.tagName === "A") { nav.classList.remove("open"); menu.setAttribute("aria-expanded", false); } };
+
+document.getElementById("form").onsubmit = e => {
+  e.preventDefault();
+  if (!EMAIL) { document.getElementById("status").textContent = "The enquiry form isn't switched on yet."; return; }
+  const d = new FormData(e.target);
+  const body = `Name: ${d.get("name")}\nEmail: ${d.get("email")}\nPhone: ${d.get("phone")}\nLocation: ${d.get("location")}\n\n${d.get("message")}`;
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(body)}`;
+  document.getElementById("status").textContent = "Your email app should open. Press send there to finish.";
+};
+</script>
+</body>
+</html>
