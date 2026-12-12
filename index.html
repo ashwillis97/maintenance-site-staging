@@ -114,19 +114,21 @@ footer .wrap{padding-top:44px;padding-bottom:40px}
 
 /* ===== PLACEHOLDERS: replace with real photos, logos and quotes ===== */
 .ph{background:repeating-linear-gradient(135deg,#e4e7ea 0 14px,#edeff1 14px 28px);color:var(--grey);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;padding:12px}
-.slides{position:relative;background:var(--ink)}
-.slides .ph{height:clamp(220px,38vw,460px);font-size:1rem}
-.slides .arr{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:56px;background:var(--ink);color:#fff;border:0;font-size:1.6rem;font-weight:800;cursor:default}
+.slides{position:relative;background:var(--ink);height:clamp(260px,44vw,540px);overflow:hidden}
+.slides .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.slides .slide.on{opacity:1}
+.slides .arr{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:56px;background:var(--ink);color:#fff;border:0;font-size:1.6rem;font-weight:800;cursor:pointer}
+.slides .arr:hover{background:var(--gold);color:var(--ink)}
 .slides .prev{left:0}.slides .next{right:0}
 .slides .dots{position:absolute;left:0;right:0;bottom:14px;display:flex;gap:8px;justify-content:center}
-.slides .dots i{width:12px;height:12px;background:#fff;opacity:.6}.slides .dots i:first-child{background:var(--gold);opacity:1}
+.slides .dots button{width:12px;height:12px;background:#fff;opacity:.6;border:0;padding:0;cursor:pointer}.slides .dots .on{background:var(--gold);opacity:1}
 .brands{padding:36px 0 40px;border-bottom:1px solid var(--line)}
 .brands .row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
 .brands .ph{height:64px;font-size:.7rem}
 .brands p{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--grey);margin-bottom:14px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
 .card{background:#fff}
-.card .ph{height:190px}
+.card img{display:block;width:100%;height:230px;object-fit:cover}
 .card .body{padding:20px 22px 24px}
 .card p{color:var(--grey)}
 .card a{display:inline-block;margin-top:14px;font-weight:800;text-transform:uppercase;font-size:.85rem;letter-spacing:.05em;text-decoration:none}
@@ -184,11 +186,15 @@ details p{margin-top:10px;color:var(--grey);max-width:70ch}
  </div>
 </div>
 <div class="tape" aria-hidden="true"></div>
-<!-- PLACEHOLDER: hero photo slideshow. Replace with real project photos. -->
-<div class="slides" aria-label="Project photos (placeholder)">
- <div class="ph">Placeholder: project photo slideshow</div>
- <button class="arr prev" aria-hidden="true" tabindex="-1">&#8249;</button><button class="arr next" aria-hidden="true" tabindex="-1">&#8250;</button>
- <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="slides" aria-roledescription="carousel" aria-label="Recent flooring projects">
+ <img class="slide on" src="img/slide-supermarket.jpg" alt="Vinyl flooring installed in a supermarket" style="object-position:50% 50%">
+ <img class="slide" src="img/slide-lobby.jpg" alt="Oak-effect vinyl in an office reception" style="object-position:50% 58%" loading="lazy">
+ <img class="slide" src="img/slide-office-carpet.jpg" alt="Carpet tiles in an open-plan office" style="object-position:50% 48%" loading="lazy">
+ <img class="slide" src="img/slide-retail-floor.jpg" alt="Oak-effect vinyl across a large retail floor" style="object-position:50% 62%" loading="lazy">
+ <img class="slide" src="img/slide-hallway.jpg" alt="Vinyl flooring in a hallway" style="object-position:50% 58%" loading="lazy">
+ <img class="slide" src="img/slide-gym-turf.jpg" alt="Artificial turf in a gym" style="object-position:50% 55%" loading="lazy">
+ <button class="arr prev" type="button" aria-label="Previous photo">&#8249;</button><button class="arr next" type="button" aria-label="Next photo">&#8250;</button>
+ <div class="dots"><button type="button" aria-label="Show photo 1" class="on"></button><button type="button" aria-label="Show photo 2"></button><button type="button" aria-label="Show photo 3"></button><button type="button" aria-label="Show photo 4"></button><button type="button" aria-label="Show photo 5"></button><button type="button" aria-label="Show photo 6"></button></div>
 </div>
 <div class="brands"><div class="wrap"><p>Our customers</p>
  <div class="logos">
@@ -213,14 +219,13 @@ details p{margin-top:10px;color:var(--grey);max-width:70ch}
  <div class="wrap">
   <h2>What we do</h2>
   <p class="lead wide">Whether a floor is unsafe, damaged or simply worn out, we have the skills and flexibility to get the job done.</p>
-  <!-- PLACEHOLDER: service photos. Replace each grey box with a real image. -->
   <div class="cards">
-   <div class="card"><div class="ph">Placeholder: photo</div><div class="body"><h3>Making areas safe</h3><p>Fast action to make unsafe or damaged flooring safe so your premises can keep running.</p><a href="#contact">Find out more</a></div></div>
-   <div class="card"><div class="ph">Placeholder: photo</div><div class="body"><h3>Essential repairs</h3><p>Practical repairs that put damaged flooring back into good order.</p><a href="#contact">Find out more</a></div></div>
-   <div class="card"><div class="ph">Placeholder: photo</div><div class="body"><h3>Flooring replacement</h3><p>Replacing existing commercial flooring with a solution that suits how the space is used.</p><a href="#contact">Find out more</a></div></div>
-   <div class="card"><div class="ph">Placeholder: photo</div><div class="body"><h3>Complete flooring projects</h3><p>Managing a commercial flooring project from start to finish, large or small.</p><a href="#contact">Find out more</a></div></div>
-   <div class="card"><div class="ph">Placeholder: photo</div><div class="body"><h3>Reactive and emergency</h3><p>24/7 call-outs and reactive maintenance when something can't wait.</p><a href="#contact">Find out more</a></div></div>
-   <div class="card"><div class="ph">Placeholder: photo</div><div class="body"><h3>Planned and ongoing works</h3><p>Ongoing maintenance and larger planned projects, scheduled to suit you.</p><a href="#contact">Find out more</a></div></div>
+   <div class="card"><img src="img/card-safety.jpg" alt="Safety flooring in a kitchen area" loading="lazy"><div class="body"><h3>Making areas safe</h3><p>Fast action to make unsafe or damaged flooring safe so your premises can keep running.</p><a href="#contact">Find out more</a></div></div>
+   <div class="card"><img src="img/card-stairs.jpg" alt="Carpet tiles with stair nosings on a staircase" loading="lazy"><div class="body"><h3>Essential repairs</h3><p>Practical repairs that put damaged flooring back into good order.</p><a href="#contact">Find out more</a></div></div>
+   <div class="card"><img style="object-position:50% 8%" src="img/card-office-vinyl.jpg" alt="Grey vinyl flooring in an office" loading="lazy"><div class="body"><h3>Flooring replacement</h3><p>Replacing existing commercial flooring with a solution that suits how the space is used.</p><a href="#contact">Find out more</a></div></div>
+   <div class="card"><img src="img/card-carpet-corridor.jpg" alt="Carpet tiles in an office corridor" loading="lazy"><div class="body"><h3>Complete flooring projects</h3><p>Managing a commercial flooring project from start to finish, large or small.</p><a href="#contact">Find out more</a></div></div>
+   <div class="card"><img src="img/card-resin.jpg" alt="Blue resin flooring in a corridor" loading="lazy"><div class="body"><h3>Reactive and emergency</h3><p>24/7 call-outs and reactive maintenance when something can't wait.</p><a href="#contact">Find out more</a></div></div>
+   <div class="card"><img src="img/card-clinical.jpg" alt="Wood-effect vinyl in a clinical room" loading="lazy"><div class="body"><h3>Planned and ongoing works</h3><p>Ongoing maintenance and larger planned projects, scheduled to suit you.</p><a href="#contact">Find out more</a></div></div>
   </div>
   <h3 style="margin:56px 0 18px;font-size:1.3rem">Flooring we install, repair and replace</h3>
   <ul class="sectors">
@@ -343,6 +348,13 @@ document.getElementById("form").onsubmit = e => {
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(body)}`;
   document.getElementById("status").textContent = "Your email app should open. Press send there to finish.";
 };
+
+(function(){const box=document.querySelector('.slides');if(!box)return;
+ const sl=[...box.querySelectorAll('.slide')],dots=[...box.querySelectorAll('.dots button')];let i=0,t;
+ function go(n){sl[i].classList.remove('on');dots[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');dots[i].classList.add('on');}
+ function auto(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),5000);}
+ box.querySelector('.prev').onclick=()=>{go(i-1);auto()};box.querySelector('.next').onclick=()=>{go(i+1);auto()};
+ dots.forEach((d,n)=>d.onclick=()=>{go(n);auto()});auto();})();
 </script>
 </body>
 </html>
