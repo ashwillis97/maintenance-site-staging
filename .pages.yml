@@ -1,0 +1,127 @@
+# Pages CMS settings: controls what DBW can edit at app.pagescms.org
+media:
+  input: img
+  output: /img
+  extensions: [jpg, jpeg, png, webp]
+  maxsize: 3MB
+  rename: safe
+
+content:
+  - name: contact
+    label: Contact details
+    type: file
+    path: _data/contact.yml
+    fields:
+      - { name: phone, label: Phone number, type: string, required: true }
+      - { name: email, label: Email address, type: string, required: true, description: Enquiries from the website form go to this address. }
+      - { name: top_bar, label: Top bar message, type: string, description: The short line in the navy bar at the very top of the page. }
+      - { name: heading, label: Contact section heading, type: string }
+      - { name: text, label: Contact section text, type: text }
+      - { name: registered_office, label: Registered office address, type: string, description: Shown in the footer. }
+
+  - name: homepage
+    label: Homepage intro
+    type: file
+    path: _data/homepage.yml
+    fields:
+      - { name: headline, label: Main headline, type: string, required: true }
+      - { name: intro, label: Text under the headline, type: text }
+      - name: hero_photos
+        label: Background photos behind the headline
+        description: These fade from one to the next. Wide landscape photos work best.
+        type: object
+        list: { min: 1, max: 6 }
+        fields:
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: crop, label: Crop position, type: number, default: 50, description: "Which part of the photo to show: 0 = top, 50 = middle, 100 = bottom." }
+      - { name: about_heading, label: About section heading, type: string }
+      - { name: about_lead, label: About section opening sentence, type: text }
+      - { name: about_paragraphs, label: About section paragraphs, type: text, list: true }
+
+  - name: projects
+    label: Project photos
+    type: file
+    path: _data/projects.yml
+    fields:
+      - name: slides
+        label: Slideshow photos
+        description: The large slideshow under the headline. Use landscape photos of finished work.
+        type: object
+        list: { min: 1, max: 12 }
+        fields:
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: description, label: What the photo shows, type: string, required: true, description: "For example: Vinyl flooring installed in a supermarket. Read out by screen readers and used by Google." }
+          - { name: crop, label: Crop position, type: number, default: 50, description: "0 = top, 50 = middle, 100 = bottom." }
+
+  - name: customers
+    label: Customer logos
+    type: file
+    path: _data/customers.yml
+    fields:
+      - { name: heading, label: Heading, type: string }
+      - name: logos
+        label: Logos
+        type: object
+        list: { max: 8 }
+        fields:
+          - { name: logo, label: Logo, type: image, required: true }
+          - { name: name, label: Company name, type: string, required: true }
+
+  - name: services
+    label: Services
+    type: file
+    path: _data/services.yml
+    fields:
+      - { name: heading, label: Section heading, type: string }
+      - { name: intro, label: Intro text, type: text }
+      - name: cards
+        label: Service cards
+        type: object
+        list: { min: 1, max: 9 }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Short description, type: text, required: true }
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: description, label: What the photo shows, type: string }
+          - { name: crop, label: Crop position, type: number, default: 50, description: "0 = top, 50 = middle, 100 = bottom." }
+      - { name: flooring_heading, label: Flooring types heading, type: string }
+      - { name: flooring_types, label: Flooring types, type: string, list: true }
+
+  - name: sectors
+    label: Who we work with
+    type: file
+    path: _data/sectors.yml
+    fields:
+      - { name: heading, label: Section heading, type: string }
+      - { name: intro, label: Intro text, type: text }
+      - { name: sectors, label: Sectors, type: string, list: true }
+
+  - name: why
+    label: Why choose DBW
+    type: file
+    path: _data/why.yml
+    fields:
+      - { name: heading, label: Section heading, type: string }
+      - { name: intro, label: Intro text, type: text }
+      - name: points
+        label: Reasons
+        type: object
+        list: { max: 9 }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text }
+
+  - name: faq
+    label: FAQs
+    type: file
+    path: _data/faq.yml
+    fields:
+      - { name: heading, label: Section heading, type: string }
+      - { name: intro, label: Intro text (optional), type: text }
+      - name: questions
+        label: Questions
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: answer, label: Answer, type: text, required: true }

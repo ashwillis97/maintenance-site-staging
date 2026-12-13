@@ -1,0 +1,41 @@
+heading: What we do
+intro: Whether a floor is unsafe, damaged or simply worn out, we have the skills and flexibility to get the job done.
+cards:
+  - title: Making areas safe
+    text: Fast action to make unsafe or damaged flooring safe so your premises can keep running.
+    image: /img/card-safety.jpg
+    description: Safety flooring in a kitchen area
+    crop: 50
+  - title: Essential repairs
+    text: Practical repairs that put damaged flooring back into good order.
+    image: /img/card-stairs.jpg
+    description: Carpet tiles with stair nosings on a staircase
+    crop: 50
+  - title: Flooring replacement
+    text: Replacing existing commercial flooring with a solution that suits how the space is used.
+    image: /img/card-office-vinyl.jpg
+    description: Grey vinyl flooring in an office
+    crop: 8
+  - title: Complete flooring projects
+    text: Managing a commercial flooring project from start to finish, large or small.
+    image: /img/card-carpet-corridor.jpg
+    description: Carpet tiles in an office corridor
+    crop: 50
+  - title: Reactive and emergency
+    text: 24/7 call-outs and reactive maintenance when something can't wait.
+    image: /img/card-resin.jpg
+    description: Blue resin flooring in a corridor
+    crop: 50
+  - title: Planned and ongoing works
+    text: Ongoing maintenance and larger planned projects, scheduled to suit you.
+    image: /img/card-clinical.jpg
+    description: Wood-effect vinyl in a clinical room
+    crop: 50
+flooring_heading: Flooring we install, repair and replace
+flooring_types:
+  - Vinyl flooring
+  - Carpet and carpet tiles
+  - Floor and wall tiling
+  - Resin flooring
+  - Screeds and floor preparation
+  - Safety flooring

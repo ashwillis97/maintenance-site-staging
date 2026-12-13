@@ -1,0 +1,22 @@
+slides:
+  - image: /img/slide-supermarket.jpg
+    description: Vinyl flooring installed in a supermarket
+    crop: 50
+  - image: /img/slide-lobby.jpg
+    description: Oak-effect vinyl in an office reception
+    crop: 58
+  - image: /img/slide-office-carpet.jpg
+    description: Carpet tiles in an open-plan office
+    crop: 48
+  - image: /img/slide-retail-floor.jpg
+    description: Oak-effect vinyl across a large retail floor
+    crop: 62
+  - image: /img/slide-hallway.jpg
+    description: Vinyl flooring in a hallway
+    crop: 58
+  - image: /img/slide-gym-turf.jpg
+    description: Artificial turf in a gym
+    crop: 55
+  - image: /img/slide-wc-tiles.jpg
+    description: Large-format tile-effect flooring in a washroom
+    crop: 55

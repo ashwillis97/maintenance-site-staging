@@ -1,0 +1,10 @@
+heading: Our customers
+logos:
+  - logo: /img/tesco.webp
+    name: Tesco
+  - logo: /img/sainsburys.webp
+    name: Sainsbury's
+  - logo: /img/costa.jpg
+    name: Costa Coffee
+  - logo: /img/bm.png
+    name: B&M

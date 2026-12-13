@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -166,7 +168,9 @@ details p{margin-top:10px;color:var(--grey);max-width:70ch}
 <text x="160" y="116" fill="currentColor" font-family="Archivo,Arial,system-ui,sans-serif" font-weight="600" font-size="20" style="font-stretch:125%" textLength="284" lengthAdjust="spacing">CONTRACTING</text>
 </symbol></defs></svg>
 
-<div class="topbar" id="topbar" hidden><div class="wrap"><span>24/7 emergency call-outs and reactive maintenance, UK-wide</span><a id="topphone" href="#"></a></div></div>
+{%- assign c = site.data.contact -%}
+{%- assign tel = c.phone | remove: " " -%}
+<div class="topbar" id="topbar"{% unless c.phone %} hidden{% endunless %}><div class="wrap"><span>{{ c.top_bar | escape }}</span><a id="topphone" href="tel:{{ tel }}">Call {{ c.phone | escape }}</a></div></div>
 <header>
  <div class="wrap">
   <a class="logo" href="#" aria-label="DBW Contracting Ltd, home"><svg viewBox="0 0 450 124" role="img" aria-hidden="true"><use href="#dbw"/></svg></a>
@@ -181,16 +185,16 @@ details p{margin-top:10px;color:var(--grey);max-width:70ch}
 </header>
 
 <main>
+{%- assign h = site.data.homepage %}
 <div class="hero">
  <div class="hero-bg" aria-hidden="true">
-  <img class="on" src="img/hero-sports-hall.jpg" alt="" style="object-position:50% 58%">
-  <img src="img/hero-pub-carpet.jpg" alt="" style="object-position:50% 55%" loading="lazy">
-  <img src="img/hero-retail-grey.jpg" alt="" style="object-position:50% 38%" loading="lazy">
-  <img src="img/hero-pub-vinyl.jpg" alt="" style="object-position:50% 60%" loading="lazy">
+{%- for p in h.hero_photos %}
+  <img{% if forloop.first %} class="on"{% endif %} src="{{ p.image }}" alt="" style="object-position:50% {{ p.crop | default: 50 }}%"{% unless forloop.first %} loading="lazy"{% endunless %}>
+{%- endfor %}
  </div>
  <div class="wrap">
-  <h1>Commercial flooring. Done right.</h1>
-  <p>Over 20 years' experience delivering everything from emergency call-outs and reactive repairs to large-scale commercial flooring installations and refurbishments.</p>
+  <h1>{{ h.headline | escape }}</h1>
+  <p>{{ h.intro | escape }}</p>
   <div class="actions">
    <a class="btn" href="#contact">Request a quote</a>
    <a class="btn ghost" href="#services">See what we do</a>
@@ -199,87 +203,70 @@ details p{margin-top:10px;color:var(--grey);max-width:70ch}
 </div>
 <div class="tape" aria-hidden="true"></div>
 <div class="slides" aria-roledescription="carousel" aria-label="Recent flooring projects">
- <img class="slide on" src="img/slide-supermarket.jpg" alt="Vinyl flooring installed in a supermarket" style="object-position:50% 50%">
- <img class="slide" src="img/slide-lobby.jpg" alt="Oak-effect vinyl in an office reception" style="object-position:50% 58%" loading="lazy">
- <img class="slide" src="img/slide-office-carpet.jpg" alt="Carpet tiles in an open-plan office" style="object-position:50% 48%" loading="lazy">
- <img class="slide" src="img/slide-retail-floor.jpg" alt="Oak-effect vinyl across a large retail floor" style="object-position:50% 62%" loading="lazy">
- <img class="slide" src="img/slide-hallway.jpg" alt="Vinyl flooring in a hallway" style="object-position:50% 58%" loading="lazy">
- <img class="slide" src="img/slide-gym-turf.jpg" alt="Artificial turf in a gym" style="object-position:50% 55%" loading="lazy">
- <img class="slide" src="img/slide-wc-tiles.jpg" alt="Large-format tile-effect flooring in a washroom" style="object-position:50% 55%" loading="lazy">
+{%- for s in site.data.projects.slides %}
+ <img class="slide{% if forloop.first %} on{% endif %}" src="{{ s.image }}" alt="{{ s.description | escape }}" style="object-position:50% {{ s.crop | default: 50 }}%"{% unless forloop.first %} loading="lazy"{% endunless %}>
+{%- endfor %}
  <button class="arr prev" type="button" aria-label="Previous photo">&#8249;</button><button class="arr next" type="button" aria-label="Next photo">&#8250;</button>
- <div class="dots"><button type="button" aria-label="Show photo 1" class="on"></button><button type="button" aria-label="Show photo 2"></button><button type="button" aria-label="Show photo 3"></button><button type="button" aria-label="Show photo 4"></button><button type="button" aria-label="Show photo 5"></button><button type="button" aria-label="Show photo 6"></button><button type="button" aria-label="Show photo 7"></button></div>
+ <div class="dots">{% for s in site.data.projects.slides %}<button type="button" aria-label="Show photo {{ forloop.index }}"{% if forloop.first %} class="on"{% endif %}></button>{% endfor %}</div>
 </div>
-<div class="brands"><div class="wrap"><p>Our customers</p>
+<div class="brands"><div class="wrap"><p>{{ site.data.customers.heading | escape }}</p>
  <div class="logos">
-  <img src="img/tesco.webp" alt="Tesco">
-  <img src="img/sainsburys.webp" alt="Sainsbury's">
-  <img src="img/costa.jpg" alt="Costa Coffee">
-  <img src="img/bm.png" alt="B&amp;M">
+{%- for l in site.data.customers.logos %}
+  <img src="{{ l.logo }}" alt="{{ l.name | escape }}">
+{%- endfor %}
  </div></div></div></div>
 
 <section id="about">
  <div class="wrap intro">
-  <h2>A reliable contracting partner</h2>
+  <h2>{{ h.about_heading | escape }}</h2>
   <div>
-   <p class="big">DBW Contracting Ltd is a multi-skilled contracting company specialising in all aspects of commercial flooring.</p>
-   <p>We provide a reliable, professional service to businesses and organisations across a wide range of commercial sectors, from small reactive maintenance jobs to large-scale installation and refurbishment projects.</p>
-   <p>No job is too small or too large. We pride ourselves on practical solutions, high standards of workmanship and a service our customers can rely on.</p>
+   <p class="big">{{ h.about_lead | escape }}</p>
+{%- for para in h.about_paragraphs %}
+   <p>{{ para | escape }}</p>
+{%- endfor %}
   </div>
  </div>
 </section>
 
+{%- assign sv = site.data.services %}
 <section id="services" class="mist">
  <div class="wrap">
-  <h2>What we do</h2>
-  <p class="lead wide">Whether a floor is unsafe, damaged or simply worn out, we have the skills and flexibility to get the job done.</p>
+  <h2>{{ sv.heading | escape }}</h2>
+  <p class="lead wide">{{ sv.intro | escape }}</p>
   <div class="cards">
-   <div class="card"><img src="img/card-safety.jpg" alt="Safety flooring in a kitchen area" loading="lazy"><div class="body"><h3>Making areas safe</h3><p>Fast action to make unsafe or damaged flooring safe so your premises can keep running.</p><a href="#contact">Find out more</a></div></div>
-   <div class="card"><img src="img/card-stairs.jpg" alt="Carpet tiles with stair nosings on a staircase" loading="lazy"><div class="body"><h3>Essential repairs</h3><p>Practical repairs that put damaged flooring back into good order.</p><a href="#contact">Find out more</a></div></div>
-   <div class="card"><img style="object-position:50% 8%" src="img/card-office-vinyl.jpg" alt="Grey vinyl flooring in an office" loading="lazy"><div class="body"><h3>Flooring replacement</h3><p>Replacing existing commercial flooring with a solution that suits how the space is used.</p><a href="#contact">Find out more</a></div></div>
-   <div class="card"><img src="img/card-carpet-corridor.jpg" alt="Carpet tiles in an office corridor" loading="lazy"><div class="body"><h3>Complete flooring projects</h3><p>Managing a commercial flooring project from start to finish, large or small.</p><a href="#contact">Find out more</a></div></div>
-   <div class="card"><img src="img/card-resin.jpg" alt="Blue resin flooring in a corridor" loading="lazy"><div class="body"><h3>Reactive and emergency</h3><p>24/7 call-outs and reactive maintenance when something can't wait.</p><a href="#contact">Find out more</a></div></div>
-   <div class="card"><img src="img/card-clinical.jpg" alt="Wood-effect vinyl in a clinical room" loading="lazy"><div class="body"><h3>Planned and ongoing works</h3><p>Ongoing maintenance and larger planned projects, scheduled to suit you.</p><a href="#contact">Find out more</a></div></div>
+{%- for card in sv.cards %}
+   <div class="card"><img{% if card.crop and card.crop != 50 %} style="object-position:50% {{ card.crop }}%"{% endif %} src="{{ card.image }}" alt="{{ card.description | escape }}" loading="lazy"><div class="body"><h3>{{ card.title | escape }}</h3><p>{{ card.text | escape }}</p><a href="#contact">Find out more</a></div></div>
+{%- endfor %}
   </div>
-  <h3 style="margin:56px 0 18px;font-size:1.3rem">Flooring we install, repair and replace</h3>
+  <h3 style="margin:56px 0 18px;font-size:1.3rem">{{ sv.flooring_heading | escape }}</h3>
   <ul class="sectors">
-   <li>Vinyl flooring</li>
-   <li>Carpet and carpet tiles</li>
-   <li>Floor and wall tiling</li>
-   <li>Resin flooring</li>
-   <li>Screeds and floor preparation</li>
-   <li>Safety flooring</li>
+{%- for f in sv.flooring_types %}
+   <li>{{ f | escape }}</li>
+{%- endfor %}
   </ul>
  </div>
 </section>
 
 <section id="sectors">
  <div class="wrap">
-  <h2>Who we work with</h2>
-  <p class="lead">We work UK-wide, in virtually all types of commercial premises, including:</p>
+  <h2>{{ site.data.sectors.heading | escape }}</h2>
+  <p class="lead">{{ site.data.sectors.intro | escape }}</p>
   <ul class="sectors">
-   <li>Retail shops and shopping centres</li>
-   <li>Warehouses and distribution facilities</li>
-   <li>Offices and commercial buildings</li>
-   <li>Hospitals and healthcare facilities</li>
-   <li>Care homes and assisted living facilities</li>
-   <li>Schools, colleges and educational establishments</li>
-   <li>Fire stations and emergency service facilities</li>
-   <li>Industrial and manufacturing premises</li>
+{%- for s in site.data.sectors.sectors %}
+   <li>{{ s | escape }}</li>
+{%- endfor %}
   </ul>
  </div>
 </section>
 
 <section id="why" class="dark">
  <div class="wrap">
-  <h2>Why choose DBW?</h2>
-  <p class="lead">Experience, flexibility and a commitment to getting it right.</p>
+  <h2>{{ site.data.why.heading | escape }}</h2>
+  <p class="lead">{{ site.data.why.intro | escape }}</p>
   <div class="grid">
-   <div class="item"><h3>Over 20 years' experience</h3><p>Extensive practical knowledge across commercial contracting and flooring.</p></div>
-   <div class="item"><h3>Multi-skilled workforce</h3><p>A versatile team capable of a wide range of commercial works.</p></div>
-   <div class="item"><h3>Specialist flooring expertise</h3><p>All aspects of commercial flooring, from repairs to complete installations.</p></div>
-   <div class="item"><h3>Reactive and planned works</h3><p>Flexible solutions for urgent call-outs, ongoing maintenance and larger projects.</p></div>
-   <div class="item"><h3>Trusted by high-end clients</h3><p>Experience working with prestigious customers, backed by excellent reviews and a strong reputation.</p></div>
-   <div class="item"><h3>Quality and reliability</h3><p>Professional workmanship, dependable service and customer satisfaction.</p></div>
+{%- for pt in site.data.why.points %}
+   <div class="item"><h3>{{ pt.title | escape }}</h3><p>{{ pt.text | escape }}</p></div>
+{%- endfor %}
   </div>
  </div>
 </section>
@@ -294,23 +281,25 @@ details p{margin-top:10px;color:var(--grey);max-width:70ch}
 
 <section id="faq">
  <div class="wrap">
-  <h2>Questions we get asked</h2>
-  <p class="lead">Placeholder answers: confirm with DBW.</p>
-  <details><summary>Do you offer emergency call-outs?</summary><p>Yes. We cover 24/7 call-outs and reactive maintenance across the UK.</p></details>
-  <details><summary>Can you work around our opening hours?</summary><p>Placeholder: out-of-hours and phased working to be confirmed.</p></details>
-  <details><summary>Do you provide free quotations?</summary><p>Placeholder: quotation process to be confirmed.</p></details>
+  <h2>{{ site.data.faq.heading | escape }}</h2>
+{%- if site.data.faq.intro %}
+  <p class="lead">{{ site.data.faq.intro | escape }}</p>
+{%- endif %}
+{%- for q in site.data.faq.questions %}
+  <details><summary>{{ q.question | escape }}</summary><p>{{ q.answer | escape }}</p></details>
+{%- endfor %}
  </div>
 </section>
 
 <section id="contact" class="mist">
  <div class="wrap contact">
   <div>
-   <h2>Tell us what needs doing</h2>
-   <p class="lead">From emergency flooring repairs to major commercial projects, send us a few details and we will get back to you. Call-outs are covered 24/7.</p>
-   <p><strong>Phone</strong><br><span id="phone">To be confirmed</span></p><br>
-   <p><strong>Email</strong><br><span id="email">To be confirmed</span></p>
+   <h2>{{ c.heading | escape }}</h2>
+   <p class="lead">{{ c.text | escape }}</p>
+   <p><strong>Phone</strong><br><span id="phone">{{ c.phone | escape }}</span></p><br>
+   <p><strong>Email</strong><br><span id="email">{{ c.email | escape }}</span></p>
   </div>
-  <form id="form">
+  <form id="form" data-email="{{ c.email | escape }}">
    <label>Your name<input name="name" required autocomplete="name"></label>
    <label>Email<input name="email" type="email" required autocomplete="email"></label>
    <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
@@ -328,26 +317,13 @@ details p{margin-top:10px;color:var(--grey);max-width:70ch}
  <div class="wrap">
   <a class="flogo" href="#" aria-label="DBW Contracting Ltd, back to top"><svg viewBox="0 0 450 124" aria-hidden="true"><use href="#dbw"/></svg></a>
   <div class="tag">Flooring specialists &nbsp;▪&nbsp; Multi trade &nbsp;▪&nbsp; One team</div>
-  © <span id="year"></span> <span class="co">DBW Contracting Ltd</span>. All rights reserved.<br>Registered office: c/o Bee-Line Accounts Services Ltd, Unit 1, Rumbush Farm, Rumbush Lane, Solihull, England, B94 5LW.<br><span class="credit">Website design by <a href="https://aw-communications.co.uk" target="_blank" rel="noopener">AW Communications</a></span>
+  © <span id="year"></span> <span class="co">DBW Contracting Ltd</span>. All rights reserved.<br>Registered office: {{ c.registered_office | escape }}<br><span class="credit">Website design by <a href="https://aw-communications.co.uk" target="_blank" rel="noopener">AW Communications</a></span>
  </div>
 </footer>
 
 <script>
-// ===== EDIT THESE THREE LINES =====
-const COMPANY = "DBW Contracting Ltd";
-const PHONE   = "07577 277139";
-const EMAIL   = "Dan.willis@dbw-contracting.com";
-// ==================================
-
-document.querySelectorAll(".co").forEach(e => e.textContent = COMPANY);
 document.getElementById("year").textContent = new Date().getFullYear();
-if (PHONE) {
-  document.getElementById("phone").textContent = PHONE;
-  const tp = document.getElementById("topphone");
-  tp.textContent = "Call " + PHONE; tp.href = "tel:" + PHONE.replace(/[^+\d]/g, "");
-  document.getElementById("topbar").hidden = false;
-}
-if (EMAIL) document.getElementById("email").textContent = EMAIL;
+const EMAIL = document.getElementById("form").dataset.email;
 
 const nav = document.getElementById("nav"), menu = document.getElementById("menu");
 menu.onclick = () => menu.setAttribute("aria-expanded", nav.classList.toggle("open"));

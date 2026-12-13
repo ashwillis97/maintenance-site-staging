@@ -1,0 +1,3 @@
+# Jekyll settings for GitHub Pages. Editable content lives in _data/ (edited through Pages CMS).
+exclude:
+  - README.md
