@@ -52,6 +52,11 @@ h3{font-size:1.1rem;font-stretch:104%;margin-bottom:8px;line-height:1.2}
 .hero{position:relative;overflow:hidden;background:var(--ink) repeating-linear-gradient(115deg,transparent 0 90px,rgba(255,255,255,.03) 90px 92px);color:#fff;padding:120px 0 110px}
 .hero::after{content:"";position:absolute;right:-90px;top:50%;width:520px;height:604px;transform:translateY(-50%);pointer-events:none;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 116'%3E%3Cpath fill='%23b7873d' fill-opacity='.9' d='M47.7 0 0 47.7v17L47.7 17zM52.3 0 100 47.7v17L52.3 17z'/%3E%3Cpath fill='%23ffffff' fill-opacity='.07' d='M47.7 25.5 0 73.2v17l47.7-47.7zM52.3 25.5 100 73.2v17L52.3 42.5zM47.7 51 0 98.7v17L47.7 68zM52.3 51 100 98.7v17L52.3 68z'/%3E%3C/svg%3E") no-repeat center/contain}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s}
+.hero-bg img.on{opacity:1}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,33,45,.9) 0%,rgba(23,33,45,.7) 45%,rgba(23,33,45,.38) 100%)}
+.hero::after{z-index:0}
 .hero .wrap{position:relative;z-index:1}
 .hero h1{max-width:12ch}
 .hero p{max-width:50ch;font-size:1.2rem;margin:26px 0 34px;color:#d6dee6}
@@ -106,6 +111,7 @@ footer .wrap{padding-top:44px;padding-bottom:40px}
  .grid,.contact,.intro,.sectors{grid-template-columns:1fr}
  .intro{gap:20px}
  .hero{padding:72px 0 80px}
+ .hero-bg::after{background:rgba(23,33,45,.8)}
  .hero::after{width:300px;height:348px;right:-120px;top:auto;bottom:-70px;transform:none;opacity:.22}
  .tag{letter-spacing:.05em;font-size:.72rem}
  section{padding:56px 0}
@@ -176,6 +182,12 @@ details p{margin-top:10px;color:var(--grey);max-width:70ch}
 
 <main>
 <div class="hero">
+ <div class="hero-bg" aria-hidden="true">
+  <img class="on" src="img/hero-sports-hall.jpg" alt="" style="object-position:50% 58%">
+  <img src="img/hero-pub-carpet.jpg" alt="" style="object-position:50% 55%" loading="lazy">
+  <img src="img/hero-retail-grey.jpg" alt="" style="object-position:50% 38%" loading="lazy">
+  <img src="img/hero-pub-vinyl.jpg" alt="" style="object-position:50% 60%" loading="lazy">
+ </div>
  <div class="wrap">
   <h1>Commercial flooring. Done right.</h1>
   <p>Over 20 years' experience delivering everything from emergency call-outs and reactive repairs to large-scale commercial flooring installations and refurbishments.</p>
@@ -193,8 +205,9 @@ details p{margin-top:10px;color:var(--grey);max-width:70ch}
  <img class="slide" src="img/slide-retail-floor.jpg" alt="Oak-effect vinyl across a large retail floor" style="object-position:50% 62%" loading="lazy">
  <img class="slide" src="img/slide-hallway.jpg" alt="Vinyl flooring in a hallway" style="object-position:50% 58%" loading="lazy">
  <img class="slide" src="img/slide-gym-turf.jpg" alt="Artificial turf in a gym" style="object-position:50% 55%" loading="lazy">
+ <img class="slide" src="img/slide-wc-tiles.jpg" alt="Large-format tile-effect flooring in a washroom" style="object-position:50% 55%" loading="lazy">
  <button class="arr prev" type="button" aria-label="Previous photo">&#8249;</button><button class="arr next" type="button" aria-label="Next photo">&#8250;</button>
- <div class="dots"><button type="button" aria-label="Show photo 1" class="on"></button><button type="button" aria-label="Show photo 2"></button><button type="button" aria-label="Show photo 3"></button><button type="button" aria-label="Show photo 4"></button><button type="button" aria-label="Show photo 5"></button><button type="button" aria-label="Show photo 6"></button></div>
+ <div class="dots"><button type="button" aria-label="Show photo 1" class="on"></button><button type="button" aria-label="Show photo 2"></button><button type="button" aria-label="Show photo 3"></button><button type="button" aria-label="Show photo 4"></button><button type="button" aria-label="Show photo 5"></button><button type="button" aria-label="Show photo 6"></button><button type="button" aria-label="Show photo 7"></button></div>
 </div>
 <div class="brands"><div class="wrap"><p>Our customers</p>
  <div class="logos">
@@ -355,6 +368,9 @@ document.getElementById("form").onsubmit = e => {
  function auto(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),5000);}
  box.querySelector('.prev').onclick=()=>{go(i-1);auto()};box.querySelector('.next').onclick=()=>{go(i+1);auto()};
  dots.forEach((d,n)=>d.onclick=()=>{go(n);auto()});auto();})();
+
+(function(){const imgs=[...document.querySelectorAll('.hero-bg img')];if(imgs.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let i=0;
+ setInterval(()=>{imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');},6500);})();
 </script>
 </body>
 </html>
