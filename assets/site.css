@@ -220,5 +220,10 @@ nav a.here{text-decoration:underline;text-decoration-thickness:3px;text-decorati
  .split.flip .media{order:0}
  .split .media img,.split>img{min-height:0;height:260px}
  .rows .split+.split{margin-top:56px}
- .mosaic img:nth-child(2){margin-top:24px}
+ .mosaic{gap:12px}
+ .mosaic img{aspect-ratio:1/1;height:auto}
+ .mosaic img:nth-child(2){margin-top:0}
+ .brands.big{padding:48px 0 52px;border-top:1px solid var(--line)}
+ .brands.big p{margin-bottom:22px}
+ .split .media img,.split>img{height:220px}
 }
