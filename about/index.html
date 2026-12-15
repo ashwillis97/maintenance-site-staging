@@ -1,0 +1,56 @@
+---
+layout: default
+title: About DBW Contracting Ltd | Commercial flooring specialists
+description: "DBW Contracting Ltd is a multi-skilled contracting company with over 20 years' experience in commercial flooring. Find out who we are and why customers choose us."
+permalink: /about/
+---
+{%- assign h = site.data.homepage -%}
+<div class="pagehead">
+ <div class="wrap">
+  <h1>About DBW</h1>
+  <p>{{ h.about_heading | escape }}</p>
+ </div>
+</div>
+<div class="tape" aria-hidden="true"></div>
+
+<section>
+ <div class="wrap intro">
+  <h2>Who we are</h2>
+  <div>
+   <p class="big">{{ h.about_lead | escape }}</p>
+{%- for para in h.about_paragraphs %}
+   <p>{{ para | escape }}</p>
+{%- endfor %}
+  </div>
+ </div>
+</section>
+
+<section class="dark">
+ <div class="wrap">
+  <h2>{{ site.data.why.heading | escape }}</h2>
+  <p class="lead">{{ site.data.why.intro | escape }}</p>
+  <div class="grid">
+{%- for pt in site.data.why.points %}
+   <div class="item"><h3>{{ pt.title | escape }}</h3><p>{{ pt.text | escape }}</p></div>
+{%- endfor %}
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>What our clients say</h2>
+  <!-- PLACEHOLDER: paste the review widget embed code here (e.g. Google reviews plugin) -->
+  <div class="ph reviews-ph">Placeholder: Google reviews widget will be embedded here</div>
+ </div>
+</section>
+
+<div class="cta">
+ <div class="wrap">
+  <div>
+   <h2>Work with DBW</h2>
+   <p>Get in touch about your next flooring project.</p>
+  </div>
+  <div class="actions"><a class="btn" href="/contact/">Request a quote</a></div>
+ </div>
+</div>

@@ -1,0 +1,46 @@
+---
+layout: default
+title: Flooring projects | DBW Contracting Ltd
+description: "Photos of recent commercial flooring projects by DBW Contracting Ltd, including retail, office, leisure, healthcare and hospitality installations."
+permalink: /projects/
+---
+<div class="pagehead">
+ <div class="wrap">
+  <h1>Our projects</h1>
+  <p>A selection of recent commercial flooring work. Select a photo to see it larger.</p>
+ </div>
+</div>
+<div class="tape" aria-hidden="true"></div>
+
+<section>
+ <div class="wrap">
+  <div class="gallery">
+{%- for s in site.data.projects.slides %}
+   <button type="button" aria-label="View photo: {{ s.description | escape }}"><img src="{{ s.image }}" alt="{{ s.description | escape }}" loading="lazy" style="object-position:50% {{ s.crop | default: 50 }}%"></button>
+{%- endfor %}
+{%- for card in site.data.services.cards %}
+   <button type="button" aria-label="View photo: {{ card.description | escape }}"><img src="{{ card.image }}" alt="{{ card.description | escape }}" loading="lazy" style="object-position:50% {{ card.crop | default: 50 }}%"></button>
+{%- endfor %}
+{%- for p in site.data.homepage.hero_photos limit: 2 %}
+   <button type="button" aria-label="View photo: Commercial flooring project"><img src="{{ p.image }}" alt="Commercial flooring project" loading="lazy" style="object-position:50% {{ p.crop | default: 50 }}%"></button>
+{%- endfor %}
+  </div>
+ </div>
+</section>
+
+<div class="brands"><div class="wrap"><p>{{ site.data.customers.heading | escape }}</p>
+ <div class="logos">
+{%- for l in site.data.customers.logos %}
+  <img src="{{ l.logo }}" alt="{{ l.name | escape }}">
+{%- endfor %}
+ </div></div></div>
+
+<div class="cta">
+ <div class="wrap">
+  <div>
+   <h2>Have a project in mind?</h2>
+   <p>Send us the details and we'll get back to you with a quote.</p>
+  </div>
+  <div class="actions"><a class="btn" href="/contact/">Request a quote</a></div>
+ </div>
+</div>

@@ -1,0 +1,34 @@
+---
+layout: default
+title: Contact DBW Contracting Ltd | Request a quote
+description: "Request a quote or arrange an emergency call-out with DBW Contracting Ltd. Commercial flooring specialists, UK-wide, 24/7."
+permalink: /contact/
+---
+{%- assign c = site.data.contact -%}
+<div class="pagehead">
+ <div class="wrap">
+  <h1>{{ c.heading | escape }}</h1>
+  <p>{{ c.text | escape }}</p>
+ </div>
+</div>
+<div class="tape" aria-hidden="true"></div>
+
+<section>
+ <div class="wrap contact">
+  <div>
+   <p><strong>Phone</strong><br><a id="phone" href="tel:{{ c.phone | remove: " " }}">{{ c.phone | escape }}</a></p><br>
+   <p><strong>Email</strong><br><a id="email" href="mailto:{{ c.email | escape }}">{{ c.email | escape }}</a></p><br>
+   <p><strong>Registered office</strong><br>{{ c.registered_office | escape }}</p>
+   <p class="callout">{{ c.top_bar | escape }}</p>
+  </div>
+  <form id="form" data-email="{{ c.email | escape }}">
+   <label>Your name<input name="name" required autocomplete="name"></label>
+   <label>Email<input name="email" type="email" required autocomplete="email"></label>
+   <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+   <label>Site town or postcode<input name="location"></label>
+   <label>What do you need?<textarea name="message" rows="5" required></textarea></label>
+   <button class="btn" type="submit">Send enquiry</button>
+   <p id="status" role="status"></p>
+  </form>
+ </div>
+</section>

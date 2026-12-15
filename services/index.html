@@ -1,0 +1,69 @@
+---
+layout: default
+title: Commercial flooring services | DBW Contracting Ltd
+description: "Commercial flooring installation, repair and replacement across the UK: vinyl, carpet, tiling, resin and safety flooring. 24/7 emergency call-outs and planned maintenance."
+permalink: /services/
+---
+{%- assign sv = site.data.services -%}
+<div class="pagehead">
+ <div class="wrap">
+  <h1>{{ sv.heading | escape }}</h1>
+  <p>{{ sv.intro | escape }}</p>
+ </div>
+</div>
+<div class="tape" aria-hidden="true"></div>
+
+<section>
+ <div class="wrap">
+  <div class="cards">
+{%- for card in sv.cards %}
+   <div class="card"><img{% if card.crop and card.crop != 50 %} style="object-position:50% {{ card.crop }}%"{% endif %} src="{{ card.image }}" alt="{{ card.description | escape }}" loading="lazy"><div class="body"><h3>{{ card.title | escape }}</h3><p>{{ card.text | escape }}</p><a href="/contact/">Request a quote</a></div></div>
+{%- endfor %}
+  </div>
+ </div>
+</section>
+
+<section class="mist">
+ <div class="wrap">
+  <h2>{{ sv.flooring_heading | escape }}</h2>
+  <ul class="sectors">
+{%- for f in sv.flooring_types %}
+   <li>{{ f | escape }}</li>
+{%- endfor %}
+  </ul>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>{{ site.data.sectors.heading | escape }}</h2>
+  <p class="lead">{{ site.data.sectors.intro | escape }}</p>
+  <ul class="sectors">
+{%- for s in site.data.sectors.sectors %}
+   <li>{{ s | escape }}</li>
+{%- endfor %}
+  </ul>
+ </div>
+</section>
+
+<section class="mist">
+ <div class="wrap">
+  <h2>{{ site.data.faq.heading | escape }}</h2>
+{%- if site.data.faq.intro %}
+  <p class="lead">{{ site.data.faq.intro | escape }}</p>
+{%- endif %}
+{%- for q in site.data.faq.questions %}
+  <details><summary>{{ q.question | escape }}</summary><p>{{ q.answer | escape }}</p></details>
+{%- endfor %}
+ </div>
+</section>
+
+<div class="cta">
+ <div class="wrap">
+  <div>
+   <h2>Not sure what you need?</h2>
+   <p>Describe the job and we'll advise on the right flooring and the best way to get it done.</p>
+  </div>
+  <div class="actions"><a class="btn" href="/contact/">Request a quote</a></div>
+ </div>
+</div>
