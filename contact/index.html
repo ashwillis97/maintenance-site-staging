@@ -19,7 +19,7 @@ permalink: /contact/
    <p><strong>Phone</strong><br><a id="phone" href="tel:{{ c.phone | remove: " " }}">{{ c.phone | escape }}</a></p><br>
    <p><strong>Email</strong><br><a id="email" href="mailto:{{ c.email | escape }}">{{ c.email | escape }}</a></p><br>
    <p><strong>Registered office</strong><br>{{ c.registered_office | escape }}</p>
-   <p class="callout">{{ c.top_bar | escape }}</p>
+   <div class="emergency"><p>{{ c.top_bar | escape }}</p><a href="tel:{{ c.phone | remove: " " }}">{{ c.phone | escape }}</a></div>
   </div>
   <form id="form" data-email="{{ c.email | escape }}">
    <label>Your name<input name="name" required autocomplete="name"></label>

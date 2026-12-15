@@ -6,31 +6,55 @@ cards:
     image: /img/card-safety.jpg
     description: Safety flooring in a kitchen area
     crop: 50
+    points:
+      - Rapid response to damaged, loose or unsafe flooring
+      - Fixes that remove trip hazards and keep people safe
+      - Slip-resistant safety flooring where it is needed
   - title: Essential repairs
     text: Practical repairs that put damaged flooring back into good order.
     image: /img/card-stairs.jpg
     description: Carpet tiles with stair nosings on a staircase
     crop: 50
+    points:
+      - Repairs to vinyl, carpet, tiles and screeds
+      - Finishes matched to the existing floor where possible
+      - Minimal disruption to your day-to-day running
   - title: Flooring replacement
     text: Replacing existing commercial flooring with a solution that suits how the space is used.
     image: /img/card-office-vinyl.jpg
     description: Grey vinyl flooring in an office
     crop: 8
+    points:
+      - Strip-out and disposal of the old flooring
+      - Floor preparation and levelling
+      - A new floor chosen for the way the space is used
   - title: Complete flooring projects
     text: Managing a commercial flooring project from start to finish, large or small.
     image: /img/card-carpet-corridor.jpg
     description: Carpet tiles in an office corridor
     crop: 50
+    points:
+      - Survey, programme and installation handled by one team
+      - Anything from a single room to a whole building
+      - Multi-trade support alongside the flooring
   - title: Reactive and emergency
     text: 24/7 call-outs and reactive maintenance when something can't wait.
     image: /img/card-resin.jpg
     description: Blue resin flooring in a corridor
     crop: 50
+    points:
+      - 24/7 call-outs, UK-wide
+      - Fast attendance when something can't wait
+      - A safe temporary fix followed by a lasting repair
   - title: Planned and ongoing works
     text: Ongoing maintenance and larger planned projects, scheduled to suit you.
     image: /img/card-clinical.jpg
     description: Wood-effect vinyl in a clinical room
     crop: 50
+    points:
+      - Scheduled maintenance to keep floors in good order
+      - Phased works to suit your opening hours
+      - Larger refurbishments planned well in advance
 flooring_heading: Flooring we install, repair and replace
 flooring_types:
   - Vinyl flooring

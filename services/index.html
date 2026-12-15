@@ -14,39 +14,42 @@ permalink: /services/
 <div class="tape" aria-hidden="true"></div>
 
 <section>
- <div class="wrap">
-  <div class="cards">
+ <div class="wrap rows">
 {%- for card in sv.cards %}
-   <div class="card"><img{% if card.crop and card.crop != 50 %} style="object-position:50% {{ card.crop }}%"{% endif %} src="{{ card.image }}" alt="{{ card.description | escape }}" loading="lazy"><div class="body"><h3>{{ card.title | escape }}</h3><p>{{ card.text | escape }}</p><a href="/contact/">Request a quote</a></div></div>
+  <div class="split{% if forloop.index == 2 or forloop.index == 4 or forloop.index == 6 %} flip{% endif %}">
+   <div class="media"><img{% if card.crop and card.crop != 50 %} style="object-position:50% {{ card.crop }}%"{% endif %} src="{{ card.image }}" alt="{{ card.description | escape }}" loading="lazy"></div>
+   <div>
+    <h3>{{ card.title | escape }}</h3>
+    <p>{{ card.text | escape }}</p>
+{%- if card.points %}
+    <ul class="ticks">
+{%- for pt in card.points %}
+     <li>{{ pt | escape }}</li>
 {%- endfor %}
+    </ul>
+{%- endif %}
+    <a class="btn dark" href="/contact/">Request a quote</a>
+   </div>
   </div>
+{%- endfor %}
  </div>
 </section>
 
 <section class="mist">
- <div class="wrap">
-  <h2>{{ sv.flooring_heading | escape }}</h2>
-  <ul class="sectors">
+ <div class="wrap split">
+  <div>
+   <h2>{{ sv.flooring_heading | escape }}</h2>
+   <ul class="ticks">
 {%- for f in sv.flooring_types %}
-   <li>{{ f | escape }}</li>
+    <li>{{ f | escape }}</li>
 {%- endfor %}
-  </ul>
+   </ul>
+  </div>
+  <div class="media"><img src="/img/hero-pub-carpet.jpg" alt="Patterned carpet installed in a seating area" loading="lazy" style="object-position:50% 55%"></div>
  </div>
 </section>
 
 <section>
- <div class="wrap">
-  <h2>{{ site.data.sectors.heading | escape }}</h2>
-  <p class="lead">{{ site.data.sectors.intro | escape }}</p>
-  <ul class="sectors">
-{%- for s in site.data.sectors.sectors %}
-   <li>{{ s | escape }}</li>
-{%- endfor %}
-  </ul>
- </div>
-</section>
-
-<section class="mist">
  <div class="wrap">
   <h2>{{ site.data.faq.heading | escape }}</h2>
 {%- if site.data.faq.intro %}

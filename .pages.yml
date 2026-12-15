@@ -81,6 +81,7 @@ content:
         fields:
           - { name: title, label: Title, type: string, required: true }
           - { name: text, label: Short description, type: text, required: true }
+          - { name: points, label: Bullet points (shown on the Services page), type: string, list: true }
           - { name: image, label: Photo, type: image, required: true }
           - { name: description, label: What the photo shows, type: string }
           - { name: crop, label: Crop position, type: number, default: 50, description: "0 = top, 50 = middle, 100 = bottom." }

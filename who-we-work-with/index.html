@@ -1,0 +1,66 @@
+---
+layout: default
+title: Who we work with | DBW Contracting Ltd
+description: "DBW Contracting Ltd works UK-wide across retail, offices, healthcare, education, industrial and emergency service premises, for customers including Tesco, Sainsbury's, Costa and B&M."
+permalink: /who-we-work-with/
+---
+<div class="pagehead">
+ <div class="wrap">
+  <h1>{{ site.data.sectors.heading | escape }}</h1>
+  <p>{{ site.data.sectors.intro | escape }}</p>
+ </div>
+</div>
+<div class="tape" aria-hidden="true"></div>
+
+<section>
+ <div class="wrap split">
+  <div>
+   <h2>Our sectors</h2>
+   <ul class="ticks">
+{%- for sec in site.data.sectors.sectors %}
+    <li>{{ sec | escape }}</li>
+{%- endfor %}
+   </ul>
+  </div>
+  <div class="mosaic">
+   <img src="/img/slide-supermarket.jpg" alt="Vinyl flooring installed in a supermarket" loading="lazy" style="object-position:50% 50%">
+   <img src="/img/card-clinical.jpg" alt="Wood-effect vinyl in a clinical room" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<div class="brands big"><div class="wrap"><p>{{ site.data.customers.heading | escape }}</p>
+ <div class="logos">
+{%- for l in site.data.customers.logos %}
+  <img src="{{ l.logo }}" alt="{{ l.name | escape }}">
+{%- endfor %}
+ </div></div></div>
+
+<section>
+ <div class="wrap split flip">
+  <div class="media"><img src="/img/hero-sports-hall.jpg" alt="Sports hall flooring with court markings" loading="lazy" style="object-position:50% 60%"></div>
+  <div>
+   <h2>Whatever the premises</h2>
+   <p>From shops and offices to schools, care homes and fire stations, we are used to working in busy buildings that cannot simply close. We plan around your opening hours, and our 24/7 call-out service means help is there when something goes wrong.</p>
+   <p class="more"><a class="btn dark" href="/contact/">Request a quote</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="mist">
+ <div class="wrap">
+  <h2>What our clients say</h2>
+  <!-- PLACEHOLDER: paste the review widget embed code here (e.g. Google reviews plugin) -->
+  <div class="ph reviews-ph">Placeholder: Google reviews widget will be embedded here</div>
+ </div>
+</section>
+
+<div class="cta">
+ <div class="wrap">
+  <div>
+   <h2>Let's talk about your premises</h2>
+   <p>Tell us about the building and the job and we'll get back to you.</p>
+  </div>
+  <div class="actions"><a class="btn" href="/contact/">Request a quote</a></div>
+ </div>
+</div>

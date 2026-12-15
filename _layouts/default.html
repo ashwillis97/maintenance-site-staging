@@ -31,6 +31,7 @@
   <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav">
    <a href="/services/"{% if page.url == "/services/" %} class="here" aria-current="page"{% endif %}>Services</a>
+   <a href="/who-we-work-with/"{% if page.url == "/who-we-work-with/" %} class="here" aria-current="page"{% endif %}>Who we work with</a>
    <a href="/projects/"{% if page.url == "/projects/" %} class="here" aria-current="page"{% endif %}>Projects</a>
    <a href="/about/"{% if page.url == "/about/" %} class="here" aria-current="page"{% endif %}>About</a>
    <a class="btn" href="/contact/">Contact us</a>
@@ -47,7 +48,7 @@
  <div class="wrap">
   <a class="flogo" href="/" aria-label="DBW Contracting Ltd, home"><svg viewBox="0 0 450 124" aria-hidden="true"><use href="#dbw"/></svg></a>
   <div class="tag">Flooring specialists &nbsp;▪&nbsp; Multi trade &nbsp;▪&nbsp; One team</div>
-  <div class="fnav" role="navigation" aria-label="Footer"><a href="/">Home</a><a href="/services/">Services</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/contact/">Contact</a></div>
+  <div class="fnav" role="navigation" aria-label="Footer"><a href="/">Home</a><a href="/services/">Services</a><a href="/who-we-work-with/">Who we work with</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/contact/">Contact</a></div>
   © <span id="year"></span> <span class="co">DBW Contracting Ltd</span>. All rights reserved.<br>Registered office: {{ c.registered_office | escape }}<br><span class="credit">Website design by <a href="https://aw-communications.co.uk" target="_blank" rel="noopener">AW Communications</a></span>
  </div>
 </footer>
